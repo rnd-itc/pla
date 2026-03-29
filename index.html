@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رسالة إلى الوالدين</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;700;900&family=Noto+Naskh+Arabic:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f4f2f8;--warm:#eceaf4;--paper:#ffffff;--ink:#18142a;--ink2:#3c3850;--ink3:#8e8aa8;--teal:#0b6880;--teal-l:rgba(11,104,128,.1);--teal-m:rgba(11,104,128,.25);--pink:#7b1040;--pink-l:rgba(123,16,64,.1);--pink-m:rgba(123,16,64,.25);--blue:#1a2566;--blue-l:rgba(26,37,102,.1);--blue-m:rgba(26,37,102,.25);--gold:#7a6000;--gold-l:rgba(122,96,0,.1);--gold-m:rgba(122,96,0,.22);--border:#ccc8e0}
+html,body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Noto Kufi Arabic',sans-serif;direction:rtl;overflow-x:hidden}
+html::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 45% at 0% 0%,rgba(11,104,128,.13) 0%,transparent 55%),radial-gradient(ellipse 55% 40% at 100% 100%,rgba(123,16,64,.12) 0%,transparent 55%),radial-gradient(ellipse 50% 35% at 90% 5%,rgba(26,37,102,.1) 0%,transparent 50%),radial-gradient(ellipse 45% 40% at 8% 90%,rgba(122,92,0,.09) 0%,transparent 50%)}
+.scene{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px 48px;position:relative;z-index:1;opacity:0;transition:opacity .8s ease}
+.scene.active{display:flex;opacity:1}.scene.fade-in{animation:fadeScene .9s ease forwards}
+@keyframes fadeScene{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.serif{font-family:'Noto Naskh Arabic',serif}
+.letter-title{font-family:'Noto Kufi Arabic',serif;font-size:2.8rem;font-weight:700;line-height:1.2;color:var(--ink)}
+.letter-body{font-family:'Noto Naskh Arabic',serif;font-size:1.45rem;font-weight:400;line-height:1.9;color:var(--ink2);max-width:440px;text-align:center}
+.caption{font-size:.95rem;font-weight:700;color:var(--blue);letter-spacing:.14em;margin-bottom:10px}
+.paper-card{background:var(--paper);border-radius:24px;border:1px solid var(--border);padding:28px 24px;max-width:460px;width:100%;box-shadow:0 4px 32px rgba(26,21,42,.1);position:relative}
+.paper-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,var(--blue),var(--pink),var(--gold))}
+.btn-main{background:var(--blue);color:#fff;border:none;border-radius:50px;padding:16px 36px;font-family:'Noto Kufi Arabic',serif;font-size:1.3rem;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(26,37,102,.3);transition:transform .15s}
+.btn-main:active{transform:scale(.97)}
+.btn-soft{background:transparent;color:var(--ink2);border:1.5px solid rgba(26,37,102,.2);border-radius:50px;padding:12px 28px;font-family:'Noto Kufi Arabic',sans-serif;font-size:1.15rem;cursor:pointer;transition:all .18s}
+.btn-soft:active{background:var(--warm)}
+.btn-gold{background:var(--gold);color:#fff;border:none;border-radius:50px;padding:14px 32px;font-family:'Noto Kufi Arabic',serif;font-size:1.25rem;cursor:pointer;box-shadow:0 4px 16px rgba(138,104,32,.3);transition:transform .15s}
+.btn-gold:active{transform:scale(.97)}
+.breath-wrap{position:relative;width:130px;height:130px;margin:20px auto}
+.breath-wrap svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.bt{fill:none;stroke:var(--border);stroke-width:6}.ba{fill:none;stroke:var(--teal);stroke-width:6;stroke-linecap:round;stroke-dasharray:345;stroke-dashoffset:345}
+.bc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(14,80,80,.15) 0%,transparent 100%);border:1.5px solid rgba(14,80,80,.2);width:62px;height:62px;display:flex;align-items:center;justify-content:center;transition:width .1s linear,height .1s linear}
+.bp{font-family:'Noto Kufi Arabic',serif;font-size:.95rem;font-weight:700;color:var(--teal);text-align:center;pointer-events:none}
+.b-msg{text-align:center;font-size:1.05rem;color:var(--ink3);margin-top:8px;min-height:22px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0}
+.chip{padding:10px 18px;border-radius:50px;border:1.5px solid rgba(26,37,102,.2);background:var(--paper);font-family:'Noto Kufi Arabic',sans-serif;font-size:1.1rem;cursor:pointer;color:var(--ink2);transition:all .2s}
+.chip:active{transform:scale(.97)}.chip.picked{border-color:var(--teal);background:var(--teal-l);color:var(--teal);font-weight:700}
+.aff-grid{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.aff-item{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--paper);border:1.5px solid rgba(26,37,102,.2);border-radius:14px;cursor:pointer;transition:all .2s;text-align:right}
+.aff-item.chosen{border-color:var(--teal);background:var(--teal-l)}
+.aff-item.chosen .aff-check{background:var(--teal);border-color:var(--teal);color:#fff}
+.aff-check{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(26,37,102,.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .18s}
+.aff-text{font-family:'Noto Naskh Arabic',serif;font-size:1.2rem;line-height:1.55;color:var(--ink)}
+.scroll-letter{background:var(--paper);border:1px solid var(--border);border-radius:20px;padding:28px 24px;max-width:460px;width:100%;font-family:'Noto Naskh Arabic',serif;font-size:1.25rem;line-height:1.9;color:var(--ink2);box-shadow:0 4px 28px rgba(26,21,42,.1);overflow:hidden;position:relative}
+.scroll-letter p{margin-bottom:14px}
+.letter-line{display:block;opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}
+.letter-line.show{opacity:1;transform:none}
+.hand-circle{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--blue-l),var(--pink-l));border:2px solid var(--border);display:flex;align-items:center;justify-content:center;margin:20px auto;font-size:3.45rem;line-height:1;cursor:pointer;transition:transform .3s,box-shadow .3s;box-shadow:0 2px 16px rgba(26,21,42,.1)}
+.hand-circle.pressed{transform:scale(.92);background:linear-gradient(135deg,rgba(11,104,128,.2),rgba(122,92,0,.15));box-shadow:0 6px 28px rgba(14,80,80,.2)}
+.final-card{background:linear-gradient(135deg,#075e54 0%,#7b1040 50%,#1a2566 100%);border-radius:24px;padding:32px 24px;max-width:400px;width:100%;color:#fff;text-align:center;box-shadow:0 8px 40px rgba(7,94,84,.3);position:relative;overflow:hidden}
+.final-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 30% 20%,rgba(255,255,255,.07) 0%,transparent 60%)}
+.final-card>*{position:relative;z-index:1}
+.final-card h2{font-family:'Noto Kufi Arabic',serif;font-size:2rem;font-weight:700;line-height:1.3;margin-bottom:10px;color:rgba(255,255,255,.95)}
+.final-card p{font-size:1.1rem;line-height:1.75;color:rgba(255,255,255,.75);margin-bottom:16px}
+.chosen-affs{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.chosen-aff-item{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;font-family:'Noto Naskh Arabic',serif;font-size:1.2rem;color:rgba(255,255,255,.9);text-align:right;border:1px solid rgba(255,255,255,.12)}
+.progress{display:flex;gap:7px;justify-content:center;margin-bottom:24px}
+.pdot{width:7px;height:7px;border-radius:50%;background:rgba(26,37,102,.2);transition:all .3s}
+.pdot.done{background:var(--blue);transform:scale(1.2)}.pdot.cur{background:var(--pink);transform:scale(1.4)}
+.divider{width:60px;height:1px;background:var(--blue-m);margin:20px auto}
+@keyframes floatUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.float-in{animation:floatUp .7s ease forwards}
+.float-in-2{animation:floatUp .7s .2s ease forwards;opacity:0}
+.float-in-3{animation:floatUp .7s .4s ease forwards;opacity:0}
+.float-in-4{animation:floatUp .7s .6s ease forwards;opacity:0}
+.float-in-5{animation:floatUp .7s .8s ease forwards;opacity:0}
+</style>
+</head>
+<body>
+
+<div id="s0" class="scene active fade-in" style="text-align:center">
+  <div class="caption float-in">الائتلاف الإسرائيلي للصدمات النفسية</div>
+  <div class="divider"></div>
+  <h1 class="letter-title float-in-2" style="margin-bottom:12px;max-width:340px">رسالة<br>إلى الوالدين</h1>
+  <p class="letter-body float-in-3" style="font-size:1.25rem;margin-bottom:8px">في وقت كهذا، الذي يستمر طويلاً جداً.</p>
+  <div class="divider float-in-4"></div>
+  <p style="font-size:1.05rem;color:var(--ink3);max-width:300px;text-align:center;margin-bottom:32px;font-family:'Noto Naskh Arabic',serif;font-style:italic;animation:floatUp .7s .6s ease forwards;opacity:0">خذ/ي لحظة هدوء.<br>هذه الشاشة كُتبت من أجلك.</p>
+  <button class="btn-main float-in-5" onclick="goTo(1)">أنا جاهز/ة</button>
+</div>
+
+<div id="s1" class="scene" style="text-align:center">
+  <div class="progress" id="prog1"></div>
+  <div class="paper-card" style="text-align:center">
+    <div class="caption">قبل أن نستمر</div>
+    <h2 class="serif" style="font-weight:400;font-size:2rem;margin-bottom:16px;line-height:1.3">ضع/ي يدك على القلب.<br>لحظة واحدة.</h2>
+    <div class="hand-circle" id="heart-circle" onclick="pressHeart()">🩷</div>
+    <p id="heart-msg" style="font-size:1.15rem;color:var(--ink3);min-height:28px;transition:opacity .5s;font-family:'Noto Naskh Arabic',serif;font-style:italic"></p>
+    <div id="heart-next" style="display:none;margin-top:20px">
+      <p class="letter-body" style="font-size:1.2rem;margin-bottom:20px">هذا القلب فعل كل شيء ليستمر.<br>هذا بحد ذاته إنجاز عظيم.</p>
+      <button class="btn-main" onclick="goTo(2)">&#8594; استمر/ي</button>
+    </div>
+  </div>
+</div>
+
+<div id="s2" class="scene" style="text-align:center">
+  <div class="progress" id="prog2"></div>
+  <div class="caption">ما نراه</div>
+  <h2 class="serif" style="font-weight:400;font-size:2.2rem;margin-bottom:20px;line-height:1.3;max-width:380px">نحن نراك.</h2>
+  <div class="paper-card" style="text-align:right;max-width:460px">
+    <p style="font-family:'Noto Naskh Arabic',serif;font-size:1.28rem;line-height:1.9;color:var(--ink2);margin-bottom:16px">نحن نرى والداً/ة يستمر في العمل عندما يكون كل شيء حوله <span style="color:var(--blue);font-weight:700">غير مستقر</span>. يجمع قوته ليكون مرساة لأبنائه — بالضبط عندما يكون هو/هي <span style="color:var(--pink);font-weight:700">مغموراً/ة، خائفاً/ة ومتعباً/ة</span>.</p>
+    <p style="font-family:'Noto Naskh Arabic',serif;font-size:1.28rem;line-height:1.9;color:var(--ink2);margin-bottom:16px">نحن نرى <span style="color:var(--blue);font-weight:700">قلة النوم المزمنة</span>. الشبكة التي تفككت. العبء المضاعف — أبوة/أمومة وفوقها تعرض شخصي للتهديد.</p>
+    <p style="font-family:'Noto Naskh Arabic',serif;font-size:1.28rem;line-height:1.9;color:var(--ink2)">ونريد أن نقول لك شيئاً واحداً قبل أن نستمر:</p>
+    <div style="margin-top:16px;padding:16px;background:var(--gold-l);border-radius:14px;border:1px solid var(--gold-m)">
+      <p style="font-family:'Noto Kufi Arabic',serif;font-size:1.35rem;color:var(--gold);text-align:center;line-height:1.7">الاحتراق في الطوارئ<br>ليس فشلاً.<br><span style="font-size:1.15rem">إنه استجابة إنسانية لعبء مستحيل.</span></p>
+    </div>
+  </div>
+  <button class="btn-main" style="margin-top:24px" onclick="goTo(3)">&#8594; نستمر</button>
+</div>
+
+<div id="s3" class="scene" style="text-align:center">
+  <div class="progress" id="prog3"></div>
+  <div class="caption">من أجلك، الآن</div>
+  <h2 class="serif" style="font-weight:400;font-size:2rem;margin-bottom:8px;line-height:1.3;max-width:360px">ما الأثقل عليك<br>في هذه الفترة؟</h2>
+  <p style="font-size:1.1rem;color:var(--ink3);margin-bottom:20px;font-style:italic">يمكن اختيار أكثر من واحد</p>
+  <div class="chips" id="heavy-chips"></div>
+  <div id="heavy-next" style="display:none;margin-top:8px"><button class="btn-main" onclick="goTo(4)">&#8594; هذا ما حملته</button></div>
+</div>
+
+<div id="s4" class="scene" style="text-align:center">
+  <div class="progress" id="prog4"></div>
+  <div class="caption">لحظة لنفسك</div>
+  <h2 class="serif" style="font-weight:400;font-size:2rem;margin-bottom:6px">ثلاثة أنفاس</h2>
+  <p style="font-size:1.1rem;color:var(--ink3);margin-bottom:4px;font-style:italic">قبل أن نستمر — فقط هذا. ثلاثة أنفاس.</p>
+  <div class="breath-wrap"><svg viewBox="0 0 130 130"><circle class="bt" cx="65" cy="65" r="55"/><circle class="ba" id="ba" cx="65" cy="65" r="55"/></svg><div class="bc" id="bc"><div class="bp" id="bp"></div></div></div>
+  <div class="b-msg" id="bmsg">اضغط/ي "ابدأ"</div>
+  <div style="font-size:1.05rem;color:var(--ink3);margin:4px 0">نَفَس <span id="bcount">0</span> / 3</div>
+  <button class="btn-soft" id="bstart" style="margin-top:14px" onclick="startBreath()">ابدأ</button>
+  <div id="breath-next" style="display:none;margin-top:20px">
+    <p style="font-size:1.15rem;color:var(--ink2);margin-bottom:16px;font-family:'Noto Naskh Arabic',serif;font-style:italic">كل نَفَس هو فعل حياة.</p>
+    <button class="btn-main" onclick="goTo(5)">&#8594; استمر/ي</button>
+  </div>
+</div>
+
+<div id="s5" class="scene" style="text-align:center">
+  <div class="progress" id="prog5"></div>
+  <div class="caption">ما لا يُرى</div>
+  <h2 class="serif" style="font-weight:400;font-size:2rem;margin-bottom:20px;line-height:1.3;max-width:380px">هذا ما تحمله<br>على كتفيك</h2>
+  <div class="paper-card" style="text-align:right">
+    <p style="font-family:'Noto Naskh Arabic',serif;font-size:1.28rem;line-height:1.9;color:var(--ink2);margin-bottom:14px">كل صباح استيقظت فيه — حتى عندما لم تكن هناك قوة.<br>كل ليلة احتضنت فيها طفلاً/ة خائفاً/ة — بعد أن خفت أنت أيضاً.<br>كل وجبة. كل أغنية قبل النوم. كل "سيكون كل شيء على ما يرام" قلتها — حتى عندما لم تكن تعرف.</p>
+    <div class="divider" style="margin:16px 0"></div>
+    <p style="font-family:'Noto Naskh Arabic',serif;font-size:1.28rem;line-height:1.9;color:var(--ink2);margin-bottom:14px">البحث يقول إن أحد أكثر العوامل حماية للأطفال في الطوارئ هو <span style="color:var(--teal);font-weight:700">والد/ة حاضر/ة</span> — ليس والداً/ة مثالياً/ة. ليس والداً/ة يعرف كل الإجابات.</p>
+    <div style="padding:16px;background:var(--teal-l);border-radius:14px;border:1px solid var(--teal-m)">
+      <p style="font-family:'Noto Kufi Arabic',serif;font-size:1.3rem;color:var(--teal);text-align:center;line-height:1.7">حضورك —<br>حتى عندما تكون منكسراً/ة —<br><span style="font-weight:700">هو بالضبط ما يحتاجونه.</span></p>
+    </div>
+  </div>
+  <button class="btn-main" style="margin-top:24px" onclick="goTo(6)">&#8594; استمر/ي</button>
+</div>
+
+<div id="s6" class="scene" style="text-align:center">
+  <div class="progress" id="prog6"></div>
+  <div class="caption">اختر/ي ما يتحدث إليك</div>
+  <h2 class="serif" style="font-weight:400;font-size:2rem;margin-bottom:6px;line-height:1.3">أي من الجمل<br>التالية تلمسك؟</h2>
+  <p style="font-size:1.05rem;color:var(--ink3);margin-bottom:18px;font-style:italic">ستدخل هذه في بطاقتك الشخصية</p>
+  <div class="aff-grid" id="aff-grid"></div>
+  <div id="aff-next" style="display:none;margin-top:8px"><button class="btn-main" onclick="goTo(7)">&#8594; هذه لي</button></div>
+</div>
+
+<div id="s7" class="scene" style="text-align:center">
+  <div class="progress" id="prog7"></div>
+  <div class="caption">الرسالة</div>
+  <div class="scroll-letter" id="the-letter">
+    <div class="letter-line" id="ll0" style="color:var(--pink);font-weight:700;font-size:1.3rem;margin-bottom:14px">إلى الوالد/ة الذي/التي يقرأ هذه السطور،</div>
+    <p class="letter-line" id="ll1">نعرف أن هذه الفترة لا تنتهي. أنه عندما يبدو أنكم تتأقلمون — تأتي موجة جديدة تُعيد كل شيء للصفر. أنه لم يعد هناك "مساحة محايدة" يمكن فيها مجرد التنفس.</p>
+    <p class="letter-line" id="ll2">نعرف أنك تحمل/ين الأطفال عاطفياً — بالضبط عندما تكون أنت نفسك خائفاً/ة، قلقاً/ة ومتعباً/ة. أن الشبكة التي ساعدت في الروتين تفككت بالضبط عندما هي أكثر حاجة.</p>
+    <p class="letter-line" id="ll3">ونريد أن نقول لك:</p>
+    <p class="letter-line" id="ll4" style="color:var(--pink);font-size:1.3rem;font-weight:700;line-height:1.75">أنت لست وحدك/ة.<br>ما تعيشه حقيقي.<br>وطلب المساعدة — هو قوة.</p>
+    <p class="letter-line" id="ll5">لا يجب أن تكون مثالياً/ة. لا يجب أن تعرف كل الإجابات. طفل لديه والد/ة حاضر/ة — حتى عندما يكون مكسوراً/ة — سيصل إلى البلوغ بصلابة.</p>
+    <p class="letter-line" id="ll6">اللحظة الصغيرة من وجبة الفطور معاً. القصة قبل النوم. اليد التي تمسك. الصمت الذي يجلس بجانب — كل هذه تبني صلابة حقيقية، حجراً تلو حجر.</p>
+    <p class="letter-line" id="ll7" style="color:var(--blue);font-weight:700">بفضل أنك تستمر/ين — هم أيضاً يستمرون.<br>هذا ليس مجازاً. هذه حقيقة.</p>
+    <p class="letter-line" id="ll8" style="color:var(--ink3);font-size:1.1rem;margin-top:8px">باعتراف واحترام،<br>الائتلاف الإسرائيلي للصدمات النفسية</p>
+  </div>
+  <button class="btn-main" id="letter-next" style="margin-top:24px;display:none" onclick="goTo(8)">&#8594; إلى بطاقتي الشخصية</button>
+</div>
+
+<div id="s8" class="scene" style="text-align:center">
+  <div class="caption" style="color:var(--ink3)">بطاقتك</div>
+  <div class="final-card">
+    <div style="font-size:3rem;margin-bottom:10px">🩷</div>
+    <h2>أنا أستمر.</h2>
+    <p style="font-size:1.05rem;color:rgba(255,255,255,.6);margin-bottom:16px">وبذلك — هم أيضاً يستمرون.</p>
+    <div class="chosen-affs" id="fc-affs"></div>
+    <div style="height:1px;background:rgba(255,255,255,.15);margin:16px 0"></div>
+    <p style="font-size:1rem;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:12px">لكل حاجة — مركز الصمود الوطني<br><span style="font-size:1.3rem;font-weight:700;color:rgba(255,255,255,.85)">5486*</span></p>
+    <div style="font-size:.95rem;color:rgba(255,255,255,.45);margin-top:8px">اضغط/ي 📷 والتقط لقطة شاشة للحفظ</div>
+  </div>
+  <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;max-width:400px;width:100%">
+    <button class="btn-gold" onclick="goTo(0)" style="margin-top:4px">&#8635; من البداية مرة أخرى</button>
+    <button class="btn-soft" onclick="shareCard()" style="border-color:rgba(26,37,102,.3);color:var(--blue)">🔗 شارك/ي مع والد/ة آخر</button>
+  </div>
+</div>
+
+<script>
+var TOTAL=9;
+var HEAVY=['قلة نوم مزمنة','كل شيء على كتفي وحدي','خوف لا يغادر','تعب عميق','غضب من نفسي','انفصال عن الأطفال','شعور بالذنب مستمر','لا لحظة لنفسي','الشريك/ة مغمور/ة أيضاً'];
+var AFFS=['أنا والد/ة جيد/ة حتى عندما أكون مكسوراً/ة','حضوري أهم من كمالي','مسموح لي طلب المساعدة','احتراقي ليس فشلاً','أطفالي يرون نموذجاً للصلابة','حتى لحظة صغيرة معاً تبني أماناً','أنا لست وحدي في هذا'];
+var pickedHeavy=[],pickedAffs=[],breathRound=0,BCIRC=345;
+
+function renderProg(n,cur){var el=document.getElementById('prog'+n);if(!el)return;el.innerHTML=Array.from({length:TOTAL},function(_,i){return'<div class="pdot'+(i<cur?' done':i===cur?' cur':'')+'"></div>'}).join('')}
+function goTo(n){
+  document.querySelectorAll('.scene').forEach(function(s){s.classList.remove('active','fade-in')});
+  var el=document.getElementById('s'+n);el.classList.add('active','fade-in');el.scrollTop=0;
+  if(n===0){pickedHeavy=[];pickedAffs=[];breathRound=0}
+  if(n===3)initHeavy();if(n===4){breathRound=0;resetBreath()}if(n===6)initAffs();
+  if(n===7){renderProg(7,7);startLetterReveal()}if(n===8)buildFinalCard();
+  if(n>=1&&n<=7)renderProg(n,n);
+}
+var heartPressed=false;
+function pressHeart(){var c=document.getElementById('heart-circle');var m=document.getElementById('heart-msg');var nx=document.getElementById('heart-next');c.classList.toggle('pressed');if(!heartPressed){heartPressed=true;m.textContent='هذا القلب يستمر. كل يوم.';setTimeout(function(){nx.style.display='block';nx.style.animation='floatUp .6s ease forwards'},800)}}
+function initHeavy(){pickedHeavy=[];renderProg(3,3);var c=document.getElementById('heavy-chips');c.innerHTML=HEAVY.map(function(h){return'<div class="chip" onclick="pickHeavy(this,\''+h.replace(/'/g,"\\'")+'\')">' +h+'</div>'}).join('');document.getElementById('heavy-next').style.display='none'}
+function pickHeavy(el,val){el.classList.toggle('picked');var idx=pickedHeavy.indexOf(val);if(idx===-1)pickedHeavy.push(val);else pickedHeavy.splice(idx,1);document.getElementById('heavy-next').style.display=pickedHeavy.length>0?'block':'none'}
+function resetBreath(){var arc=document.getElementById('ba');var bc=document.getElementById('bc');var bp=document.getElementById('bp');var bstart=document.getElementById('bstart');var bmsg=document.getElementById('bmsg');if(arc)arc.style.strokeDashoffset=BCIRC;if(bc){bc.style.width='62px';bc.style.height='62px'}if(bp)bp.textContent='';if(bstart){bstart.disabled=false;bstart.textContent='ابدأ'}if(bmsg)bmsg.textContent='اضغط/ي "ابدأ"';document.getElementById('bcount').textContent='0';document.getElementById('breath-next').style.display='none'}
+function startBreath(){document.getElementById('bstart').disabled=true;doBreathRound()}
+function doBreathRound(){
+  var phases=[{name:'شهيق',dur:4000,expand:true,col:'var(--teal)'},{name:'توقف',dur:2000,expand:null,col:'var(--gold)'},{name:'زفير',dur:6000,expand:false,col:'var(--pink)'}];
+  var total=12000,elapsed=0,ph=0;
+  function runPhase(){
+    if(!document.getElementById('ba'))return;var p=phases[ph];
+    var arcStart=BCIRC-(BCIRC*elapsed/total);var arcEnd=BCIRC-(BCIRC*(elapsed+p.dur)/total);
+    var sS=p.expand===true?62:p.expand===false?98:null;var sE=p.expand===true?98:p.expand===false?62:null;
+    var arc=document.getElementById('ba');var bc=document.getElementById('bc');var bp=document.getElementById('bp');var bmsg=document.getElementById('bmsg');
+    if(arc)arc.style.stroke=p.col;if(bp)bp.textContent=p.name;if(bmsg)bmsg.textContent=p.name;
+    var t0=null;
+    function frame(ts){if(!document.getElementById('ba'))return;if(!t0)t0=ts;var prog=Math.min((ts-t0)/p.dur,1);var ease=prog<.5?2*prog*prog:1-Math.pow(-2*prog+2,2)/2;
+      if(sS!==null&&bc){var sz=sS+(sE-sS)*ease;bc.style.width=sz+'px';bc.style.height=sz+'px'}
+      if(arc)arc.style.strokeDashoffset=arcStart+(arcEnd-arcStart)*prog;
+      if(prog<1)requestAnimationFrame(frame);
+      else{ph++;elapsed+=p.dur;if(ph<phases.length)requestAnimationFrame(runPhase);
+        else{breathRound++;document.getElementById('bcount').textContent=breathRound;
+          if(breathRound<3){ph=0;elapsed=0;var a2=document.getElementById('ba');if(a2)a2.style.strokeDashoffset=BCIRC;var b2=document.getElementById('bc');if(b2){b2.style.width='62px';b2.style.height='62px'}var p2=document.getElementById('bp');if(p2)p2.textContent='';var m2=document.getElementById('bmsg');if(m2)m2.textContent='نَفَس '+(breathRound+1)+' يبدأ...';setTimeout(doBreathRound,700)}
+          else{var m3=document.getElementById('bmsg');if(m3)m3.innerHTML='ممتاز ✓';var p3=document.getElementById('bp');if(p3)p3.textContent='';document.getElementById('breath-next').style.display='block'}}}}
+    requestAnimationFrame(frame)}
+  runPhase()}
+function initAffs(){pickedAffs=[];renderProg(6,6);var c=document.getElementById('aff-grid');c.innerHTML=AFFS.map(function(a,i){return'<div class="aff-item" onclick="pickAff(this,'+i+')"><div class="aff-check" id="acheck'+i+'"></div><div class="aff-text">'+a+'</div></div>'}).join('');document.getElementById('aff-next').style.display='none'}
+function pickAff(el,idx){var isOn=el.classList.toggle('chosen');var ch=document.getElementById('acheck'+idx);if(isOn){ch.innerHTML='✓';if(!pickedAffs.includes(idx))pickedAffs.push(idx)}else{ch.innerHTML='';pickedAffs=pickedAffs.filter(function(x){return x!==idx})}document.getElementById('aff-next').style.display=pickedAffs.length>0?'block':'none'}
+function startLetterReveal(){var lines=document.querySelectorAll('.letter-line');lines.forEach(function(l){l.classList.remove('show')});var delay=300;lines.forEach(function(l,i){setTimeout(function(){l.classList.add('show')},delay+i*550)});setTimeout(function(){var nb=document.getElementById('letter-next');if(nb)nb.style.display='inline-flex'},delay+lines.length*550+400)}
+function buildFinalCard(){var el=document.getElementById('fc-affs');if(pickedAffs.length>0)el.innerHTML=pickedAffs.map(function(i){return'<div class="chosen-aff-item">● '+AFFS[i]+'</div>'}).join('');else el.innerHTML='<div class="chosen-aff-item">● أنا أستمر — وهذا كل شيء</div>'}
+function shareCard(){var text='رسالة إلى الوالدين في الطوارئ — الائتلاف الإسرائيلي للصدمات النفسية\n\nأنت لست وحدك/ة. ما تعيشه حقيقي. وطلب المساعدة — هو قوة.\n\nلكل حاجة: 5486*';if(navigator.share)navigator.share({text:text}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){alert('تم نسخ النص')})}
+</script>
+</body>
+</html>
